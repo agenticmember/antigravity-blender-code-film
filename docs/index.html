@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronicle of Ashenvale — MMORPG Adventurer POV</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0e14;
+      --card: #141923;
+      --border: #263042;
+      --accent: #38bdf8;
+      --gold: #f59e0b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1b2232 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 40px;
+    }
+    .wrap { width: 100%; max-width: 900px; }
+    header { margin-bottom: 18px; text-align: center; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: clamp(22px, 4vw, 32px); font-weight: 700; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .player-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    video {
+      width: 100%;
+      display: block;
+      background: #000;
+      aspect-ratio: 16 / 9;
+    }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+    }
+    .beats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button.beat, a.btn {
+      font: inherit;
+      font-size: 13px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #1b2333;
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s ease;
+    }
+    button.beat:hover, a.btn:hover {
+      border-color: var(--accent);
+      color: #fff;
+      background: #233047;
+    }
+    a.btn.primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: transparent;
+      color: #fff;
+      font-weight: 600;
+    }
+    .meta {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+    .stat strong { display: block; color: var(--accent); font-size: 15px; margin-bottom: 2px; }
+    .stat span { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">100% Pure Code · Blender Cycles + NumPy 3D Audio</div>
+      <h1>Chronicle of Ashenvale — MMORPG Adventurer POV</h1>
+      <p class="sub">Zero downloaded 3D models · Zero stock audio · Zero AI video credits</p>
+    </header>
+
+    <div class="player-card">
+      <video id="vid" controls playsinline preload="auto" poster="mmorpg_round2_sheet.png">
+        <source src="mmorpg_preview.mp4" type="video/mp4" />
+        <source src="https://raw.githubusercontent.com/agenticmember/antigravity-blender-code-film/main/docs/mmorpg_preview.mp4" type="video/mp4" />
+      </video>
+      <div class="bar">
+        <div class="beats">
+          <button class="beat" onclick="jump(0.0)">0.0s Dungeon Arch</button>
+          <button class="beat" onclick="jump(0.7)">0.7s Castle Bridge</button>
+          <button class="beat" onclick="jump(1.9)">1.9s Mana Waystone</button>
+          <button class="beat" onclick="jump(2.6)">2.6s Wyvern Swoop</button>
+          <button class="beat" onclick="jump(3.3)">3.3s Citadel Charge</button>
+        </div>
+        <a class="btn primary" href="https://raw.githubusercontent.com/agenticmember/antigravity-blender-code-film/main/docs/mmorpg_preview.mp4" download="chronicle_of_ashenvale_mmorpg_pov.mp4">Download MP4</a>
+      </div>
+    </div>
+
+    <div class="meta">
+      <div class="stat"><strong>Multi-Pass Cycles</strong><span>World + Hero Alpha + Temporal Denoise</span></div>
+      <div class="stat"><strong>3D Spatial Audio</strong><span>Footsteps · Braziers · Waystone · Wyvern</span></div>
+      <div class="stat"><strong>AgX Optical Post-FX</strong><span>Analytical Haze · God Rays · FFT Glare</span></div>
+      <div class="stat"><strong>Antigravity Skill</strong><span><a href="https://github.com/agenticmember/antigravity-blender-code-film" style="color:#94a3b8">GitHub Source &amp; 30s 1080p Mode</a></span></div>
+    </div>
+  </div>
+  <script>
+    const v = document.getElementById('vid');
+    function jump(sec) { v.currentTime = sec; v.play(); }
+  </script>
+</body>
+</html>
